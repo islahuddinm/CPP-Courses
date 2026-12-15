@@ -1,0 +1,84 @@
+#include<iostream>
+
+// command to compile: g++ 00UAS-PraktikumDasarPemrograman.cpp -o 00UAS-PraktikumDasarPemrograman
+// command to running: ./00UAS-PraktikumDasarPemrograman.exe
+
+int jumlahMahasiswa;
+
+int main() {
+
+    std::cout << "Mohon input jumlah mahasiswa: " << std::endl;
+    std::cin >> jumlahMahasiswa;
+    std::cout << "Mohon input data mahasiswa!" << std::endl;
+
+    int nim[jumlahMahasiswa];
+    std::string namaMahasiswa[jumlahMahasiswa];
+    int nilaiTugas[jumlahMahasiswa];
+    int nilaiUTS[jumlahMahasiswa];
+    int nilaiUAS[jumlahMahasiswa];
+
+    for(int i = 0; i < jumlahMahasiswa; i++) {
+
+        std::cout << "Masukkan NIM: ";
+        std::cin >> nim[i];
+
+        std::cout << "Masukkan nama mahasiswa: ";
+        std::getline(std::cin >> std::ws, namaMahasiswa[i]);
+
+        std::cout << "Masukkan nilai tugas: "; 
+        std::cin >> nilaiTugas[i];
+
+        std::cout << "Masukkan nilai UTS: ";
+        std::cin >> nilaiUTS[i];
+
+        std::cout << "Masukkan nilai UAS: ";
+        std::cin >> nilaiUAS[i];
+    }
+
+    float nilaiAkhir[jumlahMahasiswa];
+    char grade[jumlahMahasiswa];
+
+    for(int i = 0; i < jumlahMahasiswa; i++) {
+        
+        nilaiAkhir[i] = (nilaiTugas[i] * 0.2) + (nilaiUTS[i] * 0.3) + (nilaiUAS[i] * 0.5);
+
+        if(nilaiAkhir[i] >= 85) {
+            grade[i] = 'A';
+        }
+        else if(nilaiAkhir[i] >= 75) {
+            grade[i] = 'B';
+        }
+        else if(nilaiAkhir[i] >= 60) {
+            grade[i] = 'C';
+        }
+        else if(nilaiAkhir[i] >= 50) {
+            grade[i] = 'D';
+        }
+        else {
+            grade[i] = 'E';
+        }
+    }
+
+    std::cout << "Hasil akhir nilai mahasiswa:" << std::endl;
+
+    int angkaUrut = 0;
+    for(int i = 0; i < jumlahMahasiswa; i++) {
+
+        angkaUrut++;
+        std::cout << angkaUrut << ". " << namaMahasiswa[i] << ": " << nilaiAkhir[i] << ", grade: " << grade[i] << std::endl;
+
+    }
+
+    for(int i = 0; i < jumlahMahasiswa; i++) {
+
+        if( nilaiAkhir[i] >= 60) {
+
+            std::cout << namaMahasiswa[i] << " = LULUS" << std::endl;
+        } else {
+
+            std::cout << namaMahasiswa[i] << " = TIDAK LULUS" << std::endl;
+        }
+    }
+
+    return 0;
+}
